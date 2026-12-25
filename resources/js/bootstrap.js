@@ -1,4 +1,10 @@
-window._ = require('lodash');
+import _ from 'lodash';
+import Popper from 'popper.js';
+import $ from 'jquery';
+import axios from 'axios';
+import 'bootstrap';
+
+window._ = _;
 
 /**
  * We'll load jQuery and the Bootstrap jQuery plugin which provides support
@@ -6,12 +12,8 @@ window._ = require('lodash');
  * code may be modified to fit the specific needs of your application.
  */
 
-try {
-    window.Popper = require('popper.js').default;
-    window.$ = window.jQuery = require('jquery');
-
-    require('bootstrap');
-} catch (e) {}
+window.Popper = Popper;
+window.$ = window.jQuery = $;
 
 /**
  * We'll load the axios HTTP library which allows us to easily issue requests
@@ -19,7 +21,7 @@ try {
  * CSRF token as a header based on the value of the "XSRF" token cookie.
  */
 
-window.axios = require('axios');
+window.axios = axios;
 
 window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 
